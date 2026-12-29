@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Admission System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+    <h2>Student Admission System</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#admissionForm">Admission</a>
+        <a href="#studentId">Check Status</a>
+        <a href="#adminDashboard">Dashboard</a>
+    </div>
+</nav>
+
+    <header>
+        <h1>Student Admission System</h1>
+        <p>Manage Your Admission Process Easily</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#apply">Apply Now</a>
+        <a href="#status">Application Status</a>
+    </nav>
+
+    <section class="container">
+
+        <h2>Welcome to Student Admission Portal</h2>
+
+        <p>
+            Submit your admission application and track
+            your application status online.
+        </p>
+
+        <div id="apply">
+            <h2>Student Application Form</h2>
+
+            <form id="admissionForm">
+
+                <input type="text" id="name"
+                       placeholder="Enter Student Name" required>
+
+                <input type="text" id="course"
+                       placeholder="Enter Course Name" required>
+
+                <button type="submit">Submit Application</button>
+
+            </form>
+
+            <p id="message"></p>
+        </div>
+<div id="status">
+    <h2>Application Status</h2>
+
+    <input type="number" id="studentId"
+           placeholder="Enter Application ID">
+
+    <button onclick="checkStatus()">
+        Check Status
+    </button>
+
+    <p id="statusMessage"></p>
+</div>
+    </section>
+<div id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Total Applications</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Approved</h3>
+            <p id="approvedCount">0</p>
+        </div>
+    </div>
+
+    <button onclick="loadDashboard()">
+        Refresh Dashboard
+    </button>
+</div>
+<div id="studentManagement">
+    <h2>Student Management</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+    </table>
+</div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
